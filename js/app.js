@@ -328,6 +328,23 @@ function showQualifiedCongratulationsFlow() {
 
 loadImages();
 
+function showMedicaidQuestion() {
+  $("#agentAvatar1").css("visibility", "hidden");
+  $("#agentBlock_q2").removeClass("hidden");
+  $("#agentBlock_q2 .agent-chat").prepend(typingEffect());
+  scrollToBottom();
+  setTimeout(function () {
+    $(".temp-typing").remove();
+    $("#msg_q2_2").removeClass("hidden").after(typingEffect());
+    scrollToBottom();
+    setTimeout(function () {
+      $(".temp-typing").remove();
+      $("#msg_q2_3").removeClass("hidden");
+      scrollToBottom();
+    }, speed);
+  }, speed);
+}
+
 setTimeout(function () {
   $("#initTyping").remove();
   $("#msg1").removeClass("hidden").after(typingEffect());
@@ -337,7 +354,10 @@ setTimeout(function () {
     scrollToBottom();
     setTimeout(function () {
       $(".temp-typing").remove();
-      $("#msg4").removeClass("hidden");
+      $("#msg3b").removeClass("hidden").after(typingEffect());
+      scrollToBottom();
+      $(".temp-typing").remove();
+      showMedicaidQuestion();
     }, speed);
   }, speed);
 }, speed);
@@ -350,21 +370,7 @@ $("button.chat-button").on("click", function () {
   buttonValue = $(this).attr("data-form-value");
 
   if (currentStep == 1 || currentStep == 0) {
-    $("#msg4").addClass("hidden");
-    $("#userBlock1").removeClass("hidden");
-    $("#agentBlock_q2").removeClass("hidden");
-    $("#agentBlock_q2 .agent-chat").prepend(typingEffect());
-    scrollToBottom();
-    setTimeout(function () {
-      $(".temp-typing").remove();
-      $("#msg_q2_2").removeClass("hidden").after(typingEffect());
-      scrollToBottom();
-      setTimeout(function () {
-        $(".temp-typing").remove();
-        $("#msg_q2_3").removeClass("hidden");
-        scrollToBottom();
-      }, speed);
-    }, speed);
+    showMedicaidQuestion();
   }
 
   if (currentStep == 2) {
